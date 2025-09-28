@@ -12,7 +12,7 @@ function App() {
   }
 
   function addTask() {
-    if (animationActive) return // Bloquea si está la animación
+    if (animationActive) return
     setSpamCount(prev => prev + 1)
 
     if (!value || value.trim() === '') return
@@ -30,7 +30,6 @@ function App() {
     setTasks(prev => prev.filter(t => t.id !== id))
   }
 
-  // Texto dinámico del botón según spam
   function getButtonText() {
     if (spamCount >= 6) return '😼'
     if (spamCount >= 4) return '( •̀ ω •́ )✧'
@@ -38,10 +37,8 @@ function App() {
     return 'Agregar'
   }
 
-  // Activa la animación cuando spam es muy alto
   if (spamCount >= 6 && !animationActive) {
     setAnimationActive(true)
-    // Bloquear interacción: agregamos un listener vacío
     document.body.style.overflow = 'hidden'
   }
 
