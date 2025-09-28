@@ -1,0 +1,117 @@
+/* ====== Lo que ya tenías ====== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+.app-container {
+  max-width: 640px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+h1 { text-align: center; margin-bottom: 16px; }
+.task-input { display: flex; gap: 8px; margin-bottom: 12px; }
+.task-input input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+.task-input button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eef2f7;
+}
+.empty-message { text-align: center; color: #6b7280; margin-top: 16px; }
+
+/* ====== Animación Evil Overlay ====== */
+.evil-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Fondo space */
+.space-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+}
+
+/* Barras arcoiris arriba y abajo */
+.rainbow-top, .rainbow-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: url('../public/arcoiris.gif') repeat-x;
+  background-size: contain;
+  animation: scrollRainbow 5s linear infinite;
+}
+.rainbow-top { top: 0; }
+.rainbow-bottom { bottom: 0; }
+
+/* Nyan Cat entrando desde la izquierda */
+.nyan-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.nyan-cat {
+  width: 200px;
+  animation: slideIn 5s forwards;
+}
+
+/* Cola arcoiris que se agita */
+.nyan-rainbow {
+  width: 1000px;
+  height: 60px;
+  background: url('../public/arcoiris.gif') repeat-x;
+  background-size: contain;
+  animation: wave 1s infinite ease-in-out;
+}
+
+/* ====== Keyframes ====== */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes scrollRainbow {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes wave {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.nyan-cat {
+  transform: scaleX(-1);
+}
